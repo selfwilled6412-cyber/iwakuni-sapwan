@@ -426,7 +426,7 @@ html[data-scene="dusk"] .hero-vert,html[data-scene="night"] .hero-vert{color:rgb
 .scene-note{display:inline-flex;align-items:center;gap:8px;margin:18px 0 0;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:.86rem;font-weight:700}
 html[data-scene="night"] .scene-note{border-color:rgba(201,162,75,.65)}
 /* JP / EN と昼夜の切替ボタン */
-.ctl{display:inline-flex;align-items:center;gap:2px;background:rgba(8,20,14,.5);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 8px;backdrop-filter:blur(6px)}
+.ctl{position:relative;z-index:6;pointer-events:auto;display:inline-flex;align-items:center;gap:2px;background:rgba(8,20,14,.5);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 8px;backdrop-filter:blur(6px)}
 .ctl button{background:transparent;border:0;color:rgba(255,255,255,.78);font-weight:800;font-size:.92rem;padding:6px 9px;border-radius:999px;cursor:pointer;min-height:36px;line-height:1}
 .ctl button[aria-pressed="true"]{background:#fff;color:#0d3524}
 .ctl .slash{color:rgba(255,255,255,.55);font-size:.85rem}
@@ -1007,7 +1007,7 @@ function applyScene(){
   document.documentElement.setAttribute("data-scene",SCENE);
   var theme={day:"#f6f8f4",dawn:"#faf4ea",dusk:"#f6ead9",night:"#0a0f1c"}[SCENE];
   var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute("content",theme);
-  var mode=SCENE_OVERRIDE?t("手動","Preview"):t("自動","Auto");
+  var mode=!SCENE_OVERRIDE?t("自動","Auto"):(SCENE_OVERRIDE==="night"?t("夜","Night"):t("昼","Day"));
   document.querySelectorAll("[data-scene-btn]").forEach(function(b){
     b.textContent=SCENE_ICON[SCENE]+" "+mode;
     b.setAttribute("aria-label",t("昼と夜の景色を切り替える（いまは"+mode+"）","Switch day and night scenery (now: "+mode+")"));
@@ -1032,14 +1032,23 @@ function applyScene(){
   }
   /* 地図の明暗も景色に合わせる（変わったときだけ描き直す） */
   var dark=(SCENE==="night");
-  if(window._mapDark!==undefined&&window._mapDark!==dark&&typeof renderNearby==="function"&&document.getElementById("nearMap"))renderNearby();
+  if(window._mapDark!==undefined&&window._mapDark!==dark&&typeof renderNearby==="function"&&document.getElementById("nearMap")){try{renderNearby()}catch(e){}}
   window._mapDark=dark;
 }
 function cycleScene(){
-  SCENE_OVERRIDE=!SCENE_OVERRIDE?"day":(SCENE_OVERRIDE==="day"?"night":null);
+  /* 1回目で必ず見た目が変わるよう、いまの景色と反対側へ切り替える
+     （昼に押せば夜、夜に押せば昼）→ 反対側 → 自動、の順に回る */
+  if(!SCENE_OVERRIDE){
+    SCENE_OVERRIDE=(SCENE==="night"||SCENE==="dusk")?"day":"night";
+    window._sceneFirst=SCENE_OVERRIDE;
+  }else if(SCENE_OVERRIDE===window._sceneFirst){
+    SCENE_OVERRIDE=(SCENE_OVERRIDE==="day")?"night":"day";
+  }else{
+    SCENE_OVERRIDE=null;window._sceneFirst=null;
+  }
   applyScene();
-  toast(SCENE_OVERRIDE==="day"?t("昼の景色にしました。もう一度押すと夜になります","Daytime scenery. Press again for night.")
-    :SCENE_OVERRIDE==="night"?t("夜の景色にしました。もう一度押すと自動に戻ります","Night scenery. Press again to return to automatic.")
+  toast(SCENE_OVERRIDE==="day"?t("昼の景色にしました。もう一度押すと"+(window._sceneFirst==="day"?"夜になります":"自動に戻ります"),"Daytime scenery. Press again for "+(window._sceneFirst==="day"?"night.":"automatic."))
+    :SCENE_OVERRIDE==="night"?t("夜の景色にしました。もう一度押すと"+(window._sceneFirst==="night"?"昼になります":"自動に戻ります"),"Night scenery. Press again for "+(window._sceneFirst==="night"?"daytime.":"automatic."))
     :t("岩国の時刻に合わせる自動に戻しました","Back to automatic, following Iwakuni time."));
 }
 var APPLY_MEMO={
@@ -1057,19 +1066,27 @@ function applyLang(l){
   if(typeof renderShopIndex==="function")renderShopIndex();
   if(typeof renderNearPresets==="function")renderNearPresets();
   if(typeof render==="function")render();
-  if(typeof renderNearby==="function")renderNearby();
+  if(typeof renderNearby==="function"){try{renderNearby()}catch(e){}}
   applyScene();
   var dlg=document.getElementById("dlg");
   if(dlg&&dlg.open&&window._openShop&&typeof openDetail==="function")openDetail(window._openShop);
 }
-function initLangScene(){
+var _langSceneAttached=false;
+function attachLangScene(){
+  if(_langSceneAttached)return;_langSceneAttached=true;
   document.querySelectorAll("[data-lang-btn]").forEach(function(b){
     b.addEventListener("click",function(){applyLang(b.dataset.langBtn)})});
   document.querySelectorAll("[data-scene-btn]").forEach(function(b){
     b.addEventListener("click",cycleScene)});
+}
+function initLangScene(){
+  attachLangScene();
   applyLang(LANG);
   setInterval(function(){if(!SCENE_OVERRIDE)applyScene()},60000);
 }
+/* 切替ボタンはここで先に有効にする。後段（地図など）で何か失敗しても、
+   JP/ENと昼夜の切り替えだけは必ず動くようにするため */
+attachLangScene();
 
 var SHOPS=[
 {name:"かわのほとりのお花屋",genre:"お花・雑貨",area:"岩国市内",tags:["花屋","お花","ドライフラワー","押し花","リース","プレゼント","ギフト","オーダー","ハンドメイド"],desc:"川が見える山あいの自宅アトリエで、押し花やドライフラワー作品を制作。リースやアレンジなど贈り物にぴったりの一点ものがInstagramで見られます。",addr:"岩国市内（自宅アトリエで制作）",hours:"購入やオーダーはInstagram／メルカリからできます",insta:"kawano.hotorino.ohanaya",shop:"https://jp.mercari.com/user/profile/615305195",ava:"data:image/jpeg;base64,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"},
@@ -1720,7 +1737,10 @@ function renderNearby(){
   var el=$("nearMap");
   if(nearMapHandle){try{if(nearMapHandle.remove)nearMapHandle.remove();else if(nearMapHandle.destroy)nearMapHandle.destroy()}catch(e){}nearMapHandle=null}
   el.innerHTML="";el.hidden=false;$("nearFallback").hidden=true;
-  if(typeof MapHelpers==="undefined"){showNearFallback();return}
+  /* 地図ライブラリが読み込めていない環境（公開先など）でも、
+     ここで止まらずリスト表示に切り替える */
+  if(typeof MapHelpers==="undefined"||typeof HatchMaps==="undefined"){showNearFallback();return}
+  try{
   nearMapHandle=MapHelpers.mountMap(el,{
     places:places,
     baseStyle:((typeof SCENE!=="undefined"&&SCENE==="night")||(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches&&!(typeof SCENE!=="undefined"&&SCENE==="day")))?"dark":"light",
@@ -1734,6 +1754,7 @@ function renderNearby(){
       if(i>=0&&nearRows[i])nearRows[i].scrollIntoView({block:"nearest",behavior:"smooth"});
     }
   },showNearFallback);
+  }catch(e){nearMapHandle=null;showNearFallback()}
 }
 function showNearFallback(){
   $("nearMap").hidden=true;$("nearFallback").hidden=false;
