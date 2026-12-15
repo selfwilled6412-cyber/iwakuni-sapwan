@@ -380,35 +380,50 @@ a.genre-card{display:block;text-decoration:none}
 :root{--gold:#c9a24b;--serif:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
 body{transition:background-color .9s ease,color .9s ease}
 .card,.panel,.genre-card,.index-genre,.near-row,.chip,.preset-btn,.toggle,.insta,.hpcard{transition:background-color .9s ease,border-color .9s ease,color .9s ease}
-html[data-scene="dawn"]{--bg:#f3f1ec;--surface:#fffdf8;--ink:#23211d;--muted:#6d675c;--line:#e3ddd0;--chip:#f0e9dc;--accent:#d95f2b}
-html[data-scene="dusk"]{--bg:#f7efe3;--surface:#fffaf1;--ink:#2b2118;--muted:#7a6a58;--line:#e9dbc4;--brand:#175c38;--brand2:#0f4529;--chip:#f4e7d0;--accent:#d95f2b;--shadow:0 10px 30px rgba(120,70,20,.16)}
-html[data-scene="night"]{--bg:#0b1120;--surface:#151e31;--ink:#edf1f7;--muted:#a7b3c7;--line:#283650;--brand:#4db57e;--brand2:#35a06a;--chip:#1c2942;--accent:#ec7a45;--shadow:0 10px 30px rgba(0,0,0,.5);color-scheme:dark}
-@media (prefers-color-scheme:dark){
-  html[data-scene="dusk"]{--bg:#171310;--surface:#221c16;--ink:#f2e9dc;--muted:#b3a48f;--line:#3a3026;--brand:#4db57e;--brand2:#35a06a;--chip:#2b231b}
-  html[data-scene="dawn"]{--bg:#12151c;--surface:#1a1f2a;--ink:#eef1f6;--muted:#a9b2c2;--line:#2b3345;--chip:#222a3a}
-}
+/* 景色は端末のダークモードではなく岩国の時刻で決める：昼は白基調、夜は暗く */
+html[data-scene="day"]{--bg:#f6f8f4;--surface:#ffffff;--ink:#16211a;--muted:#55645a;--line:#dde5dc;--brand:#14663f;--brand2:#0d4d2f;--chip:#e7efe8;--accent:#e4572e;--shadow:0 10px 30px rgba(20,60,40,.12);color-scheme:light}
+html[data-scene="dawn"]{--bg:#faf4ea;--surface:#fffdf8;--ink:#26211a;--muted:#6d6355;--line:#e7dcc9;--brand:#14663f;--brand2:#0d4d2f;--chip:#f2e8d5;--accent:#d95f2b;--shadow:0 10px 30px rgba(120,80,30,.14);color-scheme:light}
+html[data-scene="dusk"]{--bg:#f6ead9;--surface:#fffaf1;--ink:#2b2118;--muted:#7a6a58;--line:#e9dbc4;--brand:#175c38;--brand2:#0f4529;--chip:#f4e7d0;--accent:#d95f2b;--shadow:0 10px 30px rgba(120,70,20,.16);color-scheme:light}
+html[data-scene="night"]{--bg:#0a0f1c;--surface:#141d2f;--ink:#edf1f7;--muted:#a7b3c7;--line:#283650;--brand:#4db57e;--brand2:#35a06a;--chip:#1c2942;--accent:#ec7a45;--shadow:0 10px 30px rgba(0,0,0,.5);color-scheme:dark}
 h1,h2{font-family:var(--serif);letter-spacing:.02em}
-.hero{background:#0a1f16}
-.hero img.bg{opacity:0;transition:opacity 2.4s ease,filter 2.4s ease}
-.hero img.bg-day{opacity:.62}
-.hero .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,26,17,.42),rgba(6,26,17,.08) 38%,rgba(6,26,17,.55));transition:background 2.4s ease;pointer-events:none}
-html[data-scene="dawn"] .hero img.bg-day{opacity:.66;filter:sepia(.28) saturate(1.15) brightness(1.02)}
-html[data-scene="dawn"] .hero img.bg-night{opacity:.14}
-html[data-scene="dusk"] .hero img.bg-day{opacity:.3;filter:sepia(.45) saturate(1.3) brightness(.72)}
-html[data-scene="dusk"] .hero img.bg-night{opacity:.72}
-html[data-scene="dusk"] .hero .hero-shade{background:linear-gradient(180deg,rgba(43,20,8,.45),rgba(43,20,8,.1) 38%,rgba(30,14,6,.6))}
-html[data-scene="night"] .hero img.bg-day{opacity:0}
-html[data-scene="night"] .hero img.bg-night{opacity:.9}
-html[data-scene="night"] .hero .hero-shade{background:linear-gradient(180deg,rgba(4,8,20,.5),rgba(4,8,20,.12) 40%,rgba(4,8,20,.68))}
-.hero .inner{padding-top:22px;padding-bottom:34px}
+/* 写真は上部だけに敷き、錦帯橋を覆わない。検索などの操作は下の明るいパネルへ */
+.hero{background:var(--bg);color:#fff;transition:background-color .9s ease}
+.hero img.bg{height:540px;opacity:0;transition:opacity 1.6s ease,filter 1.6s ease}
+.hero img.bg-day{opacity:1;object-position:50% 46%;filter:saturate(1.14) brightness(1.07)}
+.hero img.bg-night{object-position:50% 34%;filter:saturate(1.1) brightness(1.06)}
+.hero .hero-shade{position:absolute;top:0;left:0;right:0;height:540px;background:linear-gradient(90deg,rgba(5,28,17,.58),rgba(5,28,17,.2) 42%,rgba(5,28,17,0) 68%),linear-gradient(180deg,rgba(5,28,17,.26),rgba(5,28,17,0) 32%);transition:background 1.6s ease;pointer-events:none}
+html[data-scene="dawn"] .hero img.bg-day{filter:sepia(.16) saturate(1.18) brightness(1.08)}
+html[data-scene="dusk"] .hero img.bg-day,html[data-scene="night"] .hero img.bg-day{opacity:0}
+html[data-scene="dusk"] .hero img.bg-night{opacity:1;filter:sepia(.22) saturate(1.15) brightness(1.05)}
+html[data-scene="night"] .hero img.bg-night{opacity:1}
+html[data-scene="dusk"] .hero .hero-shade{background:linear-gradient(90deg,rgba(40,18,6,.55),rgba(40,18,6,.18) 42%,rgba(40,18,6,0) 68%),linear-gradient(180deg,rgba(40,18,6,.3),rgba(40,18,6,0) 32%)}
+html[data-scene="night"] .hero .hero-shade{background:linear-gradient(90deg,rgba(2,6,16,.62),rgba(2,6,16,.2) 42%,rgba(2,6,16,0) 68%),linear-gradient(180deg,rgba(2,6,16,.34),rgba(2,6,16,0) 32%)}
+.hero .inner{padding-top:22px;padding-bottom:196px;z-index:1}
+.hero .badge{background:rgba(5,28,17,.55)}
+.hero-panel{position:relative;z-index:1;background:var(--bg);color:var(--ink);border-radius:28px 28px 0 0;margin-top:-30px;padding:28px 0 32px;box-shadow:0 -14px 34px rgba(10,30,20,.18);transition:background-color .9s ease,color .9s ease}
+.hero-panel .searchbar{border:1.5px solid var(--line)}
+.hero-panel .near-hero-btn{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.hero-panel .near-hero-btn b{color:var(--ink)}
+.hero-panel .near-hero-btn span span{color:var(--muted)}
+.hero-panel .hero-line{background:linear-gradient(135deg,#0d4d2f,#14663f 70%,#1d7a4a);border-color:transparent;backdrop-filter:none}
+.hero-panel .purpose-label{color:var(--ink);text-shadow:none}
+.hero-panel .purpose{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.hero-panel .purpose span{color:var(--muted)}
+.hero-panel .purpose .pcnt{background:var(--chip);color:var(--brand2)}
+.hero-panel .purpose[aria-pressed="true"]{background:var(--surface);border-color:var(--accent)}
+.hero-panel .purpose[aria-pressed="true"] .pcnt{background:var(--accent);color:#fff}
+.hero-panel .stats{color:var(--ink)}
+.hero-panel .stats span{color:var(--muted);opacity:1}
+.toolbar{transition:background-color .9s ease}
 .hero-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .hero-top .badge{margin-right:auto}
 .hero h1{font-weight:800}
 .hero h1 .h1sub{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif}
-.hero-vert{position:absolute;top:96px;right:26px;writing-mode:vertical-rl;font-family:var(--serif);font-size:1.05rem;font-weight:600;letter-spacing:.42em;color:rgba(255,255,255,.92);text-shadow:0 1px 10px rgba(0,0,0,.65);border-right:1px solid rgba(201,162,75,.75);padding-right:12px;z-index:1}
+.hero-vert{position:absolute;top:96px;right:26px;writing-mode:vertical-rl;font-family:var(--serif);font-size:1.05rem;font-weight:600;letter-spacing:.42em;color:#0f3524;text-shadow:0 1px 10px rgba(255,255,255,.75);border-right:1px solid rgba(160,120,40,.8);padding-right:12px;z-index:1}
+html[data-scene="dusk"] .hero-vert,html[data-scene="night"] .hero-vert{color:rgba(255,255,255,.94);text-shadow:0 1px 10px rgba(0,0,0,.7);border-right-color:rgba(201,162,75,.8)}
 @media(max-width:980px){.hero-vert{display:none}}
-.scene-note{display:inline-flex;align-items:center;gap:8px;margin:18px 0 0;background:rgba(8,20,14,.5);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 16px;font-size:.86rem;font-weight:700;backdrop-filter:blur(4px)}
-html[data-scene="night"] .scene-note{background:rgba(6,10,24,.55);border-color:rgba(201,162,75,.65)}
+.scene-note{display:inline-flex;align-items:center;gap:8px;margin:18px 0 0;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:.86rem;font-weight:700}
+html[data-scene="night"] .scene-note{border-color:rgba(201,162,75,.65)}
 /* JP / EN と昼夜の切替ボタン */
 .ctl{display:inline-flex;align-items:center;gap:2px;background:rgba(8,20,14,.5);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 8px;backdrop-filter:blur(6px)}
 .ctl button{background:transparent;border:0;color:rgba(255,255,255,.78);font-weight:800;font-size:.92rem;padding:6px 9px;border-radius:999px;cursor:pointer;min-height:36px;line-height:1}
@@ -430,20 +445,15 @@ html[data-scene="night"] .scene-note{background:rgba(6,10,24,.55);border-color:r
   .toolbar .chips{order:3;flex:1 1 100%}
   #list{scroll-margin-top:168px}
 }
-/* 夜・夕のカードやボタン */
-html[data-scene="night"] .purpose{background:rgba(14,22,38,.86);color:#edf1f7;border-color:rgba(255,255,255,.2)}
-html[data-scene="night"] .purpose span{color:#b4c0d4}
-html[data-scene="night"] .purpose .pcnt{background:#22314e;color:#cfe3d4}
-html[data-scene="night"] .purpose[aria-pressed="true"]{background:rgba(20,32,54,.95);border-color:var(--gold)}
-html[data-scene="night"] .purpose[aria-pressed="true"] .pcnt{background:var(--accent);color:#fff}
-html[data-scene="night"] .near-hero-btn{background:rgba(14,22,38,.88);color:#edf1f7;border:1px solid rgba(255,255,255,.22)}
-html[data-scene="night"] .near-hero-btn span{color:#b4c0d4}
-html[data-scene="dusk"] .purpose{background:rgba(255,250,240,.96)}
 html[data-scene="night"] .genre-card .cnt{color:var(--brand)}
 html[data-scene="night"] .card .foot a,html[data-scene="night"] .near-actions a{border-color:var(--brand)}
 .photo-credit{font-size:.8rem}
 @media(max-width:820px){
-  .hero img.bg{height:800px;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
+  .hero img.bg,.hero .hero-shade{height:500px}
+  .hero img.bg-day{object-position:58% 50%}
+  .hero img.bg-night{object-position:46% 50%}
+  .hero .inner{padding-bottom:158px}
+  .hero-panel{padding-top:22px}
   .toast{border-radius:18px;font-size:.95rem;line-height:1.5}
 }
 @media (prefers-reduced-motion:reduce){.hero img.bg,body,.card,.panel{transition:none!important}}
@@ -465,6 +475,9 @@ html[data-scene="night"] .card .foot a,html[data-scene="night"] .near-actions a{
     </div>
     <h1>岩国サプワン<span class="h1sub">岩国市のお店・グルメ・暮らし情報</span></h1>
     <p class="lead"><b>岩国のお店も、暮らしのことも。</b><br>ラーメン、カフェ、美容室から、不動産、求人、病院、スーパーまで。Instagramで発信しているお店や、自宅アトリエのお店も一緒に探せます。</p>
+  </div>
+  <div class="hero-panel">
+  <div class="wrap">
     <form class="searchbar" id="searchForm" role="search">
       <input id="q" type="search" placeholder="例：ラーメン、不動産、錦帯橋 カフェ" aria-label="岩国のお店・スポットを検索">
       <button type="submit">検索</button>
@@ -488,6 +501,7 @@ html[data-scene="night"] .card .foot a,html[data-scene="night"] .near-actions a{
       <div><b>無料</b><span>使うのも載せるのも</span></div>
     </div>
     <p class="scene-note" id="sceneNote" role="status"></p>
+  </div>
   </div>
 </header>
 
@@ -924,7 +938,7 @@ var SCENE_ICON={day:"☀",dawn:"🌅",dusk:"🌇",night:"🌙"};
 function applyScene(){
   SCENE=SCENE_OVERRIDE||autoScene();
   document.documentElement.setAttribute("data-scene",SCENE);
-  var theme={day:"#0d4d2f",dawn:"#5a6b7a",dusk:"#7a3b16",night:"#0b1120"}[SCENE];
+  var theme={day:"#f6f8f4",dawn:"#faf4ea",dusk:"#f6ead9",night:"#0a0f1c"}[SCENE];
   var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute("content",theme);
   var mode=SCENE_OVERRIDE?t("手動","Preview"):t("自動","Auto");
   document.querySelectorAll("[data-scene-btn]").forEach(function(b){
@@ -950,7 +964,7 @@ function applyScene(){
     if(nightish){hd.setAttribute("aria-hidden","true")}else{hd.removeAttribute("aria-hidden")}
   }
   /* 地図の明暗も景色に合わせる（変わったときだけ描き直す） */
-  var dark=(SCENE==="night")||(SCENE!=="day"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+  var dark=(SCENE==="night");
   if(window._mapDark!==undefined&&window._mapDark!==dark&&typeof renderNearby==="function"&&document.getElementById("nearMap"))renderNearby();
   window._mapDark=dark;
 }
