@@ -261,6 +261,26 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
 .near-actions a.primary{background:var(--brand);color:#fff}
 .map-fallback{width:100%;border-radius:18px;border:1px solid var(--line);display:block}
 .map-credit{font-size:.78rem;color:var(--muted);margin-top:6px}
+
+/* LINE導線（文脈に合わせた案内） */
+.line-cta{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#0d4d2f,#14663f 70%,#1d7a4a);color:#fff;border-radius:16px;padding:16px 18px;margin:16px 0}
+.line-cta p{margin:0;flex:1;min-width:0}
+.line-cta b{display:block;font-size:1.02rem;line-height:1.45}
+.line-cta span{display:block;font-size:.86rem;color:rgba(255,255,255,.9);line-height:1.55;margin-top:2px}
+.line-cta a{flex:0 0 auto;background:#06c755;color:#fff;border-radius:12px;padding:13px 22px;font-weight:900;text-decoration:none;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.line-cta a:active{transform:translateY(1px)}
+@media(max-width:560px){.line-cta{flex-direction:column;align-items:stretch;text-align:center}.line-cta a{text-align:center}}
+.linepromo{grid-column:1/-1;margin:2px 0}
+.modal-line{margin:16px 0 4px}
+.hero-line{display:flex;gap:12px;align-items:center;max-width:720px;margin-top:10px;background:rgba(6,60,38,.55);border:1.5px solid rgba(255,255,255,.55);border-radius:16px;padding:10px 12px 10px 18px;color:#fff;text-decoration:none;backdrop-filter:blur(4px)}
+.hero-line p{margin:0;flex:1;min-width:0;font-weight:800;line-height:1.45;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.hero-line p span{display:block;font-size:.82rem;font-weight:600;color:rgba(255,255,255,.92)}
+.hero-line .add{flex:0 0 auto;background:#06c755;color:#fff;border-radius:11px;padding:11px 18px;font-weight:900;white-space:nowrap}
+.chip.linechip{background:#06c755;border-color:#06c755;color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.qrwrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.qrwrap img{width:136px;height:136px;background:#fff;padding:8px;border-radius:14px;display:block}
+.qrwrap .qrtext{min-width:220px;flex:1}
+.empty .linebtn{margin-top:16px}
 </style>
 </head>
 <body>
@@ -280,6 +300,10 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
       <span><b>近くのお店を探す</b><span>今いる場所から近い順に、地図と一緒に表示します</span></span>
       <span class="arrow" aria-hidden="true">›</span>
     </button>
+    <a class="hero-line" href="https://lin.ee/u0n3JF7" target="_blank" rel="noopener" data-track="line_hero">
+      <p>岩国の新店・イベントを、週1回LINEで受け取る<span>新しく載ったお店をまとめてお知らせします。登録も利用も無料です</span></p>
+      <span class="add">友だち追加</span>
+    </a>
     <p class="purpose-label">どう探しますか？</p>
     <div class="purposes" id="purposes" role="group" aria-label="探し方を選ぶ"></div>
     <div class="stats">
@@ -329,6 +353,11 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
       <p class="map-credit"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></p>
     </div>
     <ol class="near-list" id="nearList"></ol>
+    <div class="line-cta">
+      <p><b id="nearLineTitle">この近くのお店も含めて、岩国の新着を週1回LINEで受け取る</b>
+      <span>岩国全体の新店やイベントを、週に1回だけまとめてお届けします。毎日は送りません。</span></p>
+      <a href="https://lin.ee/u0n3JF7" target="_blank" rel="noopener" data-track="line_nearby">LINEで友だち追加</a>
+    </div>
     <p class="srcnote">距離は直線距離の目安です。道順は「行き方」からGoogleマップで見られます。住所がはっきりしないお店（通販のみ・自宅アトリエなど）は、ここには出てきません。</p>
   </section>
 
@@ -362,6 +391,8 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
     <div class="empty" id="empty" hidden>
       <p><b>ごめんなさい、まだ見つけられていません。</b><br>言葉を変えてみたり、下のボタンからネットやInstagramで探したりできます。</p>
       <div class="finder" id="emptyFinder" style="justify-content:center"></div>
+      <p style="margin:18px 0 0">新しく載ったお店やイベントは、週1回のLINEでまとめてお知らせします。</p>
+      <a class="linebtn" href="https://lin.ee/u0n3JF7" target="_blank" rel="noopener" data-track="line_empty">LINEで友だち追加する</a><br>
       <button class="copybtn" id="resetBtn" type="button">最初から探す</button>
     </div>
   </section>
@@ -377,8 +408,13 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
       </div>
       <p style="margin:0;font-weight:800">探し方の入口はこちら（タップすると試せます）</p>
       <div class="richmenu" id="richMenu" role="group" aria-label="探し方の入口"></div>
-      <a class="linebtn" id="lineBtn" href="https://lin.ee/u0n3JF7" target="_blank" rel="noopener">LINEで友だち追加する</a>
-      <p style="margin:10px 0 0;font-size:.88rem;color:rgba(255,255,255,.88)">LINEのID検索では「@692eoosb」でも見つかります。</p>
+      <div class="qrwrap">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVwAAAFcAQMAAAC+2JRvAAAABlBMVEUNNST///9f1oOcAAABQklEQVR42u2bSwrDMAxERS+Q+9/SN3BLbP1Moe2yzDMhhESr8BjNyInN79cwiimmmOJVbLGucvO+bo/Gw35YFP97cWKwLtadFx6bjfIINjTZWMpQL0I9yh1enTYb3lZCN2ADNlIuhgUksAEbaSpmbyj4DXE2Shg5D3KKNht1tcxyHYGXV6edYcNgpFw4QrCh2VPciNaR1w4sBhvaOcWR2GdPK3tMOvAbwn7jBqCGlFCM7DuwoaobaTN8cp4jdNhQZsPsmIiGepQzr040p0Q2ad1k+BndkGUj9GH0YFtH6LAhzEYklIAk4y09RTanzHNLpW63MRfV1Q1Liahfjp2EwIaqFz13YM3QDdh4+7lX8xtGToGNYjyaC4UN2HC5uNq36GRY/EbdcYtIixclp4S1yIZi1n5XgQ3t+QZ/clFMMcWfip8P3pdabNv8uwAAAABJRU5ErkJggg==" width="136" height="136" alt="岩国サプワンのLINE友だち追加QRコード" loading="lazy">
+        <div class="qrtext">
+          <a class="linebtn" id="lineBtn" href="https://lin.ee/u0n3JF7" target="_blank" rel="noopener" data-track="line_panel">LINEで友だち追加する</a>
+          <p style="margin:10px 0 0;font-size:.88rem;color:rgba(255,255,255,.88)">スマホのカメラでQRコードを読み取っても追加できます。LINEのID検索では「@692eoosb」でも見つかります。</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -405,6 +441,7 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
         <h3>載せると、こうなります</h3>
         <ul>
           <li>お店の名前や場所、種類で探した人に見つけてもらえます</li>
+          <li>新しく載ったお店は、週1回のLINEのお知らせでも岩国の人に届きます</li>
           <li>Instagramへそのままつながるので、いつもの投稿が最新のお知らせになります</li>
           <li>ホームページの写真やリンクも一緒に載せられます</li>
           <li>ホームページやInstagramがなくても、お店の情報だけで載せられます</li>
@@ -446,7 +483,7 @@ Instagramアカウント：
   <div class="modal-in" id="dlgBody"></div>
 </dialog>
 <div class="linebar" id="lineBar">
-  <p>岩国サプワンのLINEで新着を週1回受け取る</p>
+  <p>岩国の新店・イベントを、週1回LINEで受け取る</p>
   <a href="https://lin.ee/u0n3JF7" target="_blank" rel="noopener" data-track="linebar">友だち追加</a>
   <button type="button" id="lineBarClose" aria-label="この案内を閉じる">✕</button>
 </div>
@@ -733,7 +770,8 @@ $("purposes").innerHTML=PURPOSES.map(function(pu){var n=SHOPS.filter(pu.test).le
   return '<button type="button" class="purpose" data-p="'+pu.id+'" aria-pressed="false"><b>'+esc(pu.title)+'</b><span>'+esc(pu.sub)+'</span><span class="pcnt">'+n+'件</span></button>'}).join("");
 $("richMenu").innerHTML=PURPOSES.map(function(pu){var n=SHOPS.filter(pu.test).length;
   return '<button type="button" data-p="'+pu.id+'">'+esc(pu.title)+'<span>'+n+'件</span></button>'}).join("");
-$("chips").innerHTML=GENRES.map(function(g){var n=g==="すべて"?SHOPS.length:SHOPS.filter(function(x){return x.genre===g}).length;
+$("chips").innerHTML='<a class="chip linechip" href="https://lin.ee/u0n3JF7" target="_blank" rel="noopener" data-track="line_toolbar">LINEで新着を受け取る</a>'
+  +GENRES.map(function(g){var n=g==="すべて"?SHOPS.length:SHOPS.filter(function(x){return x.genre===g}).length;
   return '<button type="button" class="chip" data-g="'+esc(g)+'" aria-pressed="'+(g===state.genre)+'">'+esc(g)+'<span class="ccnt">'+n+'</span></button>'}).join("");
 var areas=[];SHOPS.forEach(function(s){if(areas.indexOf(s.area)<0)areas.push(s.area)});
 areas.forEach(function(a){var o=document.createElement("option");o.value=a;o.textContent=a;$("areaSel").appendChild(o)});
@@ -779,6 +817,16 @@ function cardHTML(s){
     +'<button type="button" class="primary" data-map="'+esc(s.name+" "+s.addr)+'" aria-label="'+esc(s.name)+'をGoogleマップで見る（写真・口コミ）">Googleマップで見る</button></div>'
     +'</div></article>';
 }
+function linePromoHTML(){
+  var pu=purposeById(state.purpose),title,sub="新しく載ったお店やイベントを、週に1回だけまとめてお届けします。登録も利用も無料です。";
+  if(state.genre==="イベント"){title="岩国のイベントも含めて、新着を週1回LINEで受け取る";sub="新しいイベントや季節の特集も、岩国全体の新着と一緒に週に1回まとめてお届けします。登録も利用も無料です。"}
+  else if(pu)title="「"+pu.title+"」に使える新店も含めて、岩国の新着を週1回LINEで受け取る";
+  else if(state.genre!=="すべて")title="岩国の"+state.genre+"も含めて、新着を週1回LINEで受け取る";
+  else if(state.q)title="「"+state.q+"」のようなお店も含めて、岩国の新着を週1回LINEで受け取る";
+  else title="岩国の新店・イベントを、週1回LINEで受け取る";
+  return '<div class="line-cta linepromo"><p><b>'+esc(title)+'</b><span>'+esc(sub)+'</span></p>'
+    +'<a href="https://lin.ee/u0n3JF7" target="_blank" rel="noopener" data-track="line_list">LINEで友だち追加</a></div>';
+}
 function render(){
   var list=SHOPS.filter(match);
   if(state.sort==="name")list=list.slice().sort(function(a,b){return a.name.localeCompare(b.name,"ja")});
@@ -804,7 +852,9 @@ function render(){
   if(document.activeElement!==$("q"))$("q").value=state.q;
   if(document.activeElement!==$("q2"))$("q2").value=state.q;
   $("empty").hidden=list.length>0;
-  $("grid").innerHTML=list.slice(0,state.limit).map(cardHTML).join("");
+  var cards=list.slice(0,state.limit).map(cardHTML);
+  if(cards.length>=4)cards.splice(Math.min(8,cards.length),0,linePromoHTML());
+  $("grid").innerHTML=cards.join("");
   document.querySelectorAll("#chips .chip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.g===state.genre?"true":"false")});
   $("instaToggle").setAttribute("aria-pressed",state.instaOnly?"true":"false");
   $("hpToggle").setAttribute("aria-pressed",state.hpOnly?"true":"false");
@@ -821,7 +871,7 @@ function pickPurpose(id){
 $("purposes").addEventListener("click",function(e){var b=e.target.closest("[data-p]");if(b)pickPurpose(b.dataset.p)});
 $("richMenu").addEventListener("click",function(e){var b=e.target.closest("[data-p]");if(b)pickPurpose(b.dataset.p)});
 $("lineBarClose").addEventListener("click",function(){$("lineBar").style.display="none";document.body.style.paddingBottom=""});
-document.querySelectorAll("[data-track]").forEach(function(a){a.addEventListener("click",function(){track(a.dataset.track+"_click")})});
+document.addEventListener("click",function(e){var a=e.target.closest("[data-track]");if(a)track(a.dataset.track+"_click")});
 function doSearch(v){state.q=v.trim();state.purpose="";state.limit=24;render()}
 $("searchForm").addEventListener("submit",function(e){e.preventDefault();doSearch($("q").value);$("list").scrollIntoView({behavior:"smooth"})});
 $("stickySearchForm").addEventListener("submit",function(e){e.preventDefault();doSearch($("q2").value);$("list").scrollIntoView({behavior:"smooth"})});
@@ -876,6 +926,12 @@ function openDetail(s){
   if(s.shop){
     frame+='<div class="hpcard" style="margin-top:14px"><b>オンライン販売</b>'+esc(domain(s.shop))+'<br>作品はこちらで買えます。<div class="linkbtns"><a class="primary" href="'+s.shop+'" target="_blank" rel="noopener">販売ページを開く</a></div></div>';
   }
+  var lineTitle=s.genre==="イベント"
+    ?"岩国のイベントも含めて、新着を週1回LINEで受け取る"
+    :"岩国の"+s.genre+"も含めて、新着を週1回LINEで受け取る";
+  var lineCta='<div class="line-cta modal-line"><p><b>'+esc(lineTitle)+'</b>'
+    +'<span>新しく載ったお店やイベントを、週に1回だけまとめてお届けします。登録も利用も無料で、いつでも止められます。</span></p>'
+    +'<a href="https://lin.ee/u0n3JF7" target="_blank" rel="noopener" data-track="line_detail">LINEで友だち追加</a></div>';
   /* 公式サイト・Instagramがないお店は、ないことを書かず地図・検索のボタンだけ出す */
   var links='<div class="linkbtns">'
     +'<a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+" "+s.addr)+'" target="_blank" rel="noopener">Googleマップで見る（写真・口コミ）</a>'
@@ -890,7 +946,7 @@ function openDetail(s){
     +(s.hp?'<dt>'+esc(s.linkLabel||"公式サイト")+'</dt><dd><a href="'+s.hp+'" target="_blank" rel="noopener">'+esc(domain(s.hp))+'</a></dd>':'')
     +(s.shop?'<dt>オンライン販売</dt><dd><a href="'+s.shop+'" target="_blank" rel="noopener">'+esc(domain(s.shop))+'</a></dd>':"")
     +'</dl>'
-    +frame+links;
+    +lineCta+frame+links;
   var dlg=$("dlg");if(typeof dlg.showModal==="function")dlg.showModal();else dlg.setAttribute("open","");
   syncURL(s.name);track("shop_view",{shop:s.name,genre:s.genre});
 }
@@ -935,6 +991,8 @@ function renderNearby(){
     b.setAttribute("aria-pressed",b.dataset.preset===nearState.preset?"true":"false")});
   var data=nearListData();
   var first=data.length?fmtDist(data[0].d):"";
+  var nlt=$("nearLineTitle");
+  if(nlt)nlt.textContent=(nearState.isMe?"この近く":nearState.label+"の近く")+"のお店も含めて、岩国の新着を週1回LINEで受け取る";
   $("nearStatus").innerHTML=esc(nearState.label)+"から近い順に"+data.length+"件"
     +'<span class="sub2">一番近いのは '+esc(data.length?data[0].s.name:"")+"（"+first+"）です。地図の番号と下のリストの番号が対応しています。</span>";
   $("nearList").innerHTML=data.map(function(it,i){
